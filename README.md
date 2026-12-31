@@ -74,6 +74,28 @@ blue
 - It scans the 1000 most common TCP ports (the nmap default), not all of them.
 - A new scan of the same machine overwrites the previous one.
 
+## vpncheck
+
+Checks if the Hack The Box VPN is on, before starting to work on a machine.
+
+### Usage
+
+```bash
+bash vpncheck.sh
+```
+
+### What it does
+
+1. Looks for the `tun0` network interface in the output of `ip a`. OpenVPN creates it when the VPN starts.
+2. If `tun0` is there, prints `Your VPN is on and you're free to go!!` and exits with code 0.
+3. If it is not there, prints `Your VPN is off, turn it on` and exits with code 1.
+
+### Known limits
+
+- It only checks: it does not turn the VPN on. That is an idea for a future version.
+- It only looks for the name `tun0`: another VPN using that name also counts as on, and the Hack The Box VPN on `tun1` counts as off.
+- It does not check that the machine answers, only that the interface exists.
+
 ## Tests
 
 The tests use [bats](https://github.com/bats-core/bats-core). Run them from the folder of the repository:
