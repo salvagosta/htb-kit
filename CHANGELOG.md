@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3 - 2026-12-31
+
+### Added
+
+- `vpncheck`: checks if the Hack The Box VPN is on by looking for the `tun0` interface. Exit code 0 if it is on, 1 if it is off.
+- README: `vpncheck` usage and known limits.
+
 ## 0.2 - 2026-12-31
 
 ### Added
